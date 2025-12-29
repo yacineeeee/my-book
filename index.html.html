@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تعلم Python – الأساسيات المهمة</title>
+
+<style>
+:root {
+  --primary: #2563eb;
+  --secondary: #00123f;
+  --bg: #f1f5f9;
+  --card: #a1b7ff;
+  --text: #0e0d4b;
+  --muted: #006aff;
+  --radius: 18px;
+  --soft-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  background: linear-gradient(120deg, #eef2ff, #f8fafc);
+  color: var(--text);
+  line-height: 2.1;
+  scroll-behavior: smooth;
+}
+
+/* الحاوية */
+.container {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 50px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--soft-shadow);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* العناوين */
+h1 {
+  text-align: center;
+  font-size: 40px;
+  color: var(--primary);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 18px;
+  margin-bottom: 55px;
+}
+
+h2 {
+  margin-top: 80px;
+  font-size: 30px;
+  color: var(--secondary);
+  border-right: 6px solid var(--primary);
+  padding-right: 18px;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(to left, var(--primary), transparent);
+}
+
+/* النصوص */
+p {
+  font-size: 18px;
+  margin: 18px 0;
+  color: #1f2a6b;
+}
+
+ul {
+  padding-right: 25px;
+}
+
+li {
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+/* البطاقات */
+.card {
+  background: #f8fafc;
+  padding: 28px;
+  border-radius: 16px;
+  margin: 35px 0;
+  border-right: 4px solid var(--primary);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+}
+
+/* الكود */
+pre {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #e5e7eb;
+  padding: 22px;
+  border-radius: 14px;
+  overflow-x: auto;
+  direction: ltr;
+  font-size: 15px;
+}
+
+/* الملاحظات */
+.note {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  padding: 24px;
+  border-radius: 16px;
+  color: #1e3a8a;
+  margin: 35px 0;
+  border-right: 5px solid var(--primary);
+  position: relative;
+}
+
+.note::before {
+  content: "💡";
+  position: absolute;
+  right: 18px;
+  top: 18px;
+}
+
+/* الفوتر */
+footer {
+  text-align: center;
+  margin-top: 80px;
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: 20px;
+  border-top: 1px dashed #c7d2fe;
+}
+
+/* أنيميشن */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* موبايل */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px;
+  }
+  h1 { font-size: 32px; }
+  h2 { font-size: 26px; }
+  p  { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>تعلم Python – الأساسيات المهمة</h1>
+<p class="subtitle">دليل مبسّط للمبتدئين من الصفر حتى المستوى المتوسط</p>
+
+<!-- الفصل 1 -->
+<h2>الفصل الأول: مقدمة في البرمجة وPython</h2>
+<p>
+البرمجة هي عملية إعطاء تعليمات للحاسوب من أجل تنفيذ مهام محددة.
+هذه التعليمات تكتب بلغة يفهمها الحاسوب تُسمّى لغة برمجة.
+</p>
+<p>
+لغة Python تعتبر من أفضل اللغات للمبتدئين لأنها:
+</p>
+<ul>
+<li>سهلة القراءة والكتابة</li>
+<li>تستخدم في مجالات كثيرة</li>
+<li>لا تحتاج خبرة مسبقة</li>
+</ul>
+
+<div class="card">
+<pre><code>print("Hello World")</code></pre>
+</div>
+
+<div class="note">
+هذا البرنامج البسيط يطبع نصًا على الشاشة، وهو أول خطوة في تعلم أي لغة برمجة.
+</div>
+
+<!-- الفصل 2 -->
+<h2>الفصل الثاني: المتغيرات وأنواع البيانات</h2>
+<p>
+المتغير هو مكان في الذاكرة نخزن فيه قيمة لاستخدامها لاحقًا.
+بدل كتابة القيمة كل مرة، نعطيها اسمًا.
+</p>
+
+<div class="card">
+<pre><code>age = 25
+name = "Ahmed"
+price = 19.99
+is_student = True</code></pre>
+</div>
+
+<p>
+كل قيمة لها نوع بيانات، وهو يحدد كيفية التعامل معها داخل البرنامج.
+</p>
+
+<ul>
+<li><b>int</b> : أعداد صحيحة</li>
+<li><b>float</b> : أعداد عشرية</li>
+<li><b>str</b> : نصوص</li>
+<li><b>bool</b> : صح أو خطأ</li>
+</ul>
+
+<!-- الفصل 3 -->
+<h2>الفصل الثالث: العمليات الحسابية</h2>
+<p>
+Python يسمح لنا بإجراء عمليات حسابية بسهولة مثل الجمع والطرح.
+</p>
+
+<div class="card">
+<pre><code>a = 10
+b = 5
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)</code></pre>
+</div>
+
+<!-- الفصل 4 -->
+<h2>الفصل الرابع: التعامل مع النصوص</h2>
+<p>
+النصوص تستخدم للتعامل مع الأسماء، الرسائل، والمعلومات المكتوبة.
+</p>
+
+<div class="card">
+<pre><code>name = "Yacine"
+age = 30
+
+print(f"اسمي {name} وعمري {age}")</code></pre>
+</div>
+
+<p>دوال مهمة للنصوص:</p>
+<ul>
+<li>len() لمعرفة طول النص</li>
+<li>upper() تحويل للحروف الكبيرة</li>
+<li>lower() تحويل للحروف الصغيرة</li>
+<li>replace() استبدال جزء من النص</li>
+</ul>
+
+<!-- الفصل 5 -->
+<h2>الفصل الخامس: الشروط (if / else)</h2>
+<p>
+الشروط تسمح للبرنامج باتخاذ قرار معين حسب حالة أو قيمة.
+أي أن البرنامج لا ينفذ نفس الشيء دائمًا، بل يختار.
+</p>
+
+<p>
+في المثال التالي، المتغير <b>age</b> يخزن عمر المستخدم.
+يقوم البرنامج بفحص هذا العمر:
+</p>
+
+<div class="card">
+<pre><code>age = 18
+
+if age >= 18:
+    print("مسموح")
+else:
+    print("غير مسموح")</code></pre>
+</div>
+
+<div class="note">
+إذا كان العمر أكبر أو يساوي 18، ينفذ الكود الأول.  
+إذا لم يتحقق الشرط، ينفذ الكود الموجود داخل else.
+</div>
+
+<!-- الفصل 6 -->
+<h2>الفصل السادس: الحلقات (Loops)</h2>
+<p>
+الحلقات تستخدم عندما نريد تكرار نفس الكود عدة مرات بدل كتابته في كل مرة.
+</p>
+
+<p><b>حلقة for</b> تستخدم عندما نعرف عدد التكرارات مسبقًا:</p>
+
+<div class="card">
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+</div>
+
+<div class="note">
+المتغير i يأخذ القيم من 0 إلى 4.  
+كل مرة يتم تنفيذ الكود داخل الحلقة.
+</div>
+
+<p><b>حلقة while</b> تستخدم عندما نريد التكرار حسب شرط:</p>
+
+<div class="card">
+<pre><code>x = 0
+while x < 5:
+    print(x)
+    x += 1</code></pre>
+</div>
+
+<p>
+هنا المتغير x يزيد بمقدار 1 في كل دورة حتى يصل إلى 5.
+</p>
+
+<!-- الفصل 7 -->
+<h2>الفصل السابع: القوائم (Lists)</h2>
+<p>
+القائمة تسمح لنا بتخزين عدة قيم في متغير واحد.
+بدل إنشاء متغير لكل قيمة.
+</p>
+
+<div class="card">
+<pre><code>numbers = [1, 2, 3, 4]</code></pre>
+</div>
+
+<p>
+لإضافة عنصر جديد نستخدم <b>append</b>:
+</p>
+
+<div class="card">
+<pre><code>numbers.append(5)
+print(numbers)</code></pre>
+</div>
+
+<div class="note">
+القوائم مفيدة جدًا لتخزين البيانات المتشابهة مثل الأرقام أو الأسماء.
+</div>
+
+<!-- الفصل 8 -->
+<h2>الفصل الثامن: القواميس (Dictionaries)</h2>
+<p>
+القواميس تخزن البيانات على شكل مفتاح وقيمة.
+كل قيمة مرتبطة باسم.
+</p>
+
+<div class="card">
+<pre><code>user = {
+  "name": "Ali",
+  "age": 28
+}</code></pre>
+</div>
+
+<p>
+الوصول إلى البيانات يتم باستخدام المفتاح:
+</p>
+
+<div class="card">
+<pre><code>print(user["name"])</code></pre>
+</div>
+
+<div class="note">
+القواميس مثالية لتمثيل المستخدمين أو البيانات المنظمة.
+</div>
+
+<!-- الفصل 9 -->
+<h2>الفصل التاسع: الدوال (Functions)</h2>
+<p>
+الدوال تستخدم لتنظيم الكود وإعادة استخدامه.
+بدل تكرار نفس الكود عدة مرات.
+</p>
+
+<div class="card">
+<pre><code>def greet(name):
+    return "مرحبا " + name</code></pre>
+</div>
+
+<p>
+الدالة تستقبل متغير <b>name</b> وتعيد رسالة.
+</p>
+
+<div class="card">
+<pre><code>print(greet("Ahmed"))</code></pre>
+</div>
+
+<!-- الفصل 10 -->
+<h2>الفصل العاشر: التعامل مع الملفات</h2>
+<p>
+الملفات تستخدم لتخزين البيانات خارج البرنامج.
+مثل حفظ معلومات المستخدم.
+</p>
+
+<div class="card">
+<pre><code>file = open("data.txt", "w")
+file.write("Hello Python")
+file.close()</code></pre>
+</div>
+
+<div class="note">
+يجب دائمًا إغلاق الملف بعد الانتهاء لحماية البيانات.
+</div>
+
+<!-- الفصل 11 -->
+<h2>الفصل الحادي عشر: معالجة الأخطاء</h2>
+<p>
+قد يحدث خطأ أثناء تشغيل البرنامج.
+بدل توقف البرنامج، نعالج الخطأ.
+</p>
+
+<div class="card">
+<pre><code>try:
+    x = int("abc")
+except:
+    print("حدث خطأ في التحويل")</code></pre>
+</div>
+
+<p>
+هنا نحاول تحويل نص إلى رقم، وإذا فشل البرنامج، يظهر رسالة بدل التوقف.
+</p>
+
+<!-- الفصل 12 -->
+<h2>الفصل الثاني عشر: مشروع تطبيقي بسيط</h2>
+<p>
+هذا مثال عملي يجمع ما تعلمناه.
+نحسب مجموع الأرقام داخل قائمة.
+</p>
+
+<div class="card">
+<pre><code>numbers = [10, 20, 30]
+total = 0
+
+for num in numbers:
+    total += num
+
+print(total)</code></pre>
+</div>
+
+<div class="note">
+هذا المثال يوضح استخدام:
+القوائم + الحلقات + المتغيرات.
+</div>
+
+<h2>الخاتمة</h2>
+<p>
+أنت الآن تملك أساسًا قويًا في لغة Python.
+الخطوة القادمة هي بناء مشاريع حقيقية والتطبيق العملي.
+</p>
+
+<footer>
+    © 2026 – تعلم Python | منتج رقمي تعليمي
+</footer>
+
+</div>
+</body>
+</html>
